@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 AI 编程终端命令速查卡 | OpenAI Codex CLI &amp; Antigravity 调试一键复制</title>
+  <meta name="description" content="免费开源的 2026 AI 编程终端命令速查卡：覆盖 OpenAI Codex CLI 登录重置、Device Auth 绕过 1455/WSL2 端口冲突、守护进程排错、代理直连配置与 Google Antigravity 排障命令一键复制。" />
+  <meta name="robots" content="index,follow" />
+  <style>
+    :root {
+      --bg: #0c1220;
+      --surface: #131c2e;
+      --surface2: #1b2740;
+      --ink: #eef2ff;
+      --muted: #94a3b8;
+      --line: #273451;
+      --green: #34d399;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 36px 20px 64px; }
+    header {
+      background: linear-gradient(135deg, #131f38 0%, #0f172a 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 27px; line-height: 1.3; }
+    .lead { margin: 0; color: var(--muted); font-size: 15px; }
+    .group {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+    .group h2 { margin: 0 0 12px; font-size: 19px; color: #fff; }
+    .cmd-list { display: grid; gap: 12px; }
+    .cmd-item {
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .cmd-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .cmd-head strong { font-size: 14.5px; color: #fff; }
+    .copy-btn {
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--cyan);
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--cyan); color: #082f49; }
+    pre {
+      margin: 0 0 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #070c17;
+      color: #a7f3d0;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+    }
+    .cmd-note { margin: 0; font-size: 13px; color: var(--muted); }
+    a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 8px 18px;
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+    .links li { padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 26px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="badge">MIT 开源终端命令卡 · 一键复制 · 2026 实测</span>
+      <h1>2026 AI 编程终端命令速查卡（OpenAI Codex CLI &amp; Antigravity）</h1>
+      <p class="lead">把日常调试 OpenAI Codex CLI、WSL2 回调端口、Windows 保留端口占用、守护进程假死以及 Google Antigravity 地区/网络自查最常用的终端命令浓缩成一页，点击按钮直接复制执行。</p>
+    </header>
+
+    <section class="group">
+      <h2>一、OpenAI Codex CLI 认证与 403 / 1455 / WSL2 必背命令</h2>
+      <div class="cmd-list">
+        <div class="cmd-item">
+          <div class="cmd-head">
+            <strong>1. 彻底清除失效本地令牌（解决 403 Forbidden / Country not supported）</strong>
+            <button class="copy-btn" type="button" onclick="copyCmd(this)">复制命令</button>
+          </div>
+          <pre>codex logout &amp;&amp; mv ~/.codex/auth.json ~/.codex/auth.json.bak 2&gt;/dev/null || true</pre>
+          <p class="cmd-note">Windows PowerShell 可删除 <code>%USERPROFILE%\.codex\auth.json</code>。详见 <a href="https://aiytw.com/guide/codex-baocuo-403-denglu-shibai-jiejue">Codex 403 完整排查手册 →</a></p>
+        </div>
+
+        <div class="cmd-item">
+          <div class="cmd-head">
+            <strong>2. 切换设备码登录（绕过 1455 端口冲突 / os error 10013 / WSL2 回环隔离）</strong>
+            <button class="copy-btn" type="button" onclick="copyCmd(this)">复制命令</button>
+          </div>
+          <pre>codex login --device-auth</pre>
+          <p class="cmd-note">浏览器授权完成后终端一直转圈时的头号解法，无需占用本地 1455 回调端口。</p>
+        </div>
+
+        <div class="cmd-item">
+          <div class="cmd-head">
+            <strong>3. 检查 Windows Hyper-V / Docker 是否保留了 1455 端口</strong>
+            <button class="copy-btn" type="button" onclick="copyCmd(this)">复制命令</button>
+          </div>
+          <pre>netsh interface ipv4 show excludedportrange protocol=tcp</pre>
+          <p class="cmd-note">如果 1455 落在排除范围内，直接用上方 <code>--device-auth</code> 登录即可，无需修改系统端口池。</p>
+        </div>
+
+        <div class="cmd-item">
+          <div class="cmd-head">
+            <strong>4. 绕过假死守护进程测试连通性（解决 Connection failed: error sending request）</strong>
+            <button class="copy-btn" type="button" onclick="copyCmd(this)">复制命令</button>
+          </div>
+          <pre>codex --no-daemon</pre>
+          <p class="cmd-note">同时确保 <code>NO_PROXY=localhost,127.0.0.1</code> 已配置直连绕过。详见 <a href="https://aiytw.com/guide/chatgpt-zhuomian-shouji-yanzheng-zenme-guo">Codex 桌面端手机验证排查 →</a></p>
+        </div>
+
+        <div class="cmd-item">
+          <div class="cmd-head">
+            <strong>5. 核对当前终端真实出口地区（与浏览器代理可能不同步！）</strong>
+            <button class="copy-btn" type="button" onclick="copyCmd(this)">复制命令</button>
+          </div>
+          <pre>curl -s https://api.openai.com/v1/models -o /dev/null -w "HTTP %{http_code}\n"</pre>
+          <p class="cmd-note">确认终端进程本身能够直达 OpenAI 接口且不返回地区 403。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>二、Google Antigravity（反重力 IDE）与网络时间自查命令</h2>
+      <div class="cmd-list">
+        <div class="cmd-item">
+          <div class="cmd-head">
+            <strong>1. 检查系统时钟同步状态（排查 Setting Up Your Account 卡死 &amp; 2FA 报错）</strong>
+            <button class="copy-btn" type="button" onclick="copyCmd(this)">复制命令</button>
+          </div>
+          <pre>w32tm /query /status</pre>
+          <p class="cmd-note">macOS/Linux 可执行 <code>timedatectl status</code>。系统时间偏差超 30 秒会导致 OAuth 和 TOTP 验证失败。<a href="https://aiytw.com/guide/google-antigravity-baocuo-kalu-429-jiejue">查看 Antigravity 卡加载与 429 指南 →</a></p>
+        </div>
+
+        <div class="cmd-item">
+          <div class="cmd-head">
+            <strong>2. 核对 Google 账号归属地区与官方改区路径</strong>
+            <button class="copy-btn" type="button" onclick="copyCmd(this)">复制命令</button>
+          </div>
+          <pre>https://policies.google.com/terms</pre>
+          <p class="cmd-note">若提示 <code>Your current account is not eligible</code>，先在此核对账号关联国家再提交官方改区申请。<a href="https://aiytw.com/guide/google-antigravity-diqu-shouxian-gaiqu-jiaocheng">查看 Antigravity 官方改区步骤 →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>三、延伸中文排障与 2026 订阅选型手册</h2>
+      <ul class="links">
+        <li><a href="https://aiytw.com/guide">阿杨ai源头 · 30 篇 AI 排障与选型总目录</a></li>
+        <li><a href="https://aiytw.com/guide/chatgpt-plus-meiqu-banjia-10-meiyuan-gonglue">ChatGPT Plus 美区半价 $10 攻略与日区 0 元避坑</a></li>
+        <li><a href="https://aiytw.com/guide/chatgpt-plus-yinhangka-beiju-zenme-ban">ChatGPT Plus 银行卡被拒 6 类 Stripe 排查</a></li>
+        <li><a href="https://aiytw.com/guide/chatgpt-claude-gemini-yusanjia-zenme-xuan">2026 AI 御三家（ChatGPT / Claude / Gemini）对比</a></li>
+        <li><a href="https://aiytw.com/guide/gemini-ultra-5x-20x-zenme-xuan">Gemini Pro、Ultra 5x 和 20x 额度对照</a></li>
+        <li><a href="https://aiytw.com/guide/gemini-xuesheng-renzheng-yu-pro-ultra-duibi">Gemini 学生认证与三档方案对比</a></li>
+        <li><a href="https://aiytw.com/guide/chatgpt-go-he-plus-you-shenme-qubie">ChatGPT Go ($8) 与 Plus 区别</a></li>
+        <li><a href="https://aiytw.com/guide/chatgpt-plus-chengpin-hao-gaibang-2fa-jiaocheng">成品号登录、2FA 动态码与安全改密</a></li>
+        <li><a href="https://aiytw.com/guide/chatgpt-session-token-huoqu-shibai">ChatGPT /api/auth/session 返回空 {} 修复</a></li>
+        <li><a href="https://aiytw.com/guide/grok-sso-cookie-huoqu-jiaocheng">Grok 会员代充 sso Cookie 安全提取</a></li>
+        <li><a href="https://aiytw.com/guide/gpt-daichong-chongzhi-jiaocheng">GPT 代充充值教程：CDK 卡密兑换步骤</a></li>
+        <li><a href="https://aiytw.com/guide/meiqu-apple-id-shiyong-yu-baocun">美区 Apple ID 防锁机使用规范</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>MIT 开源命令卡 · 配套工具网：
+        <a href="https://ai-error-code-lookup.pages.dev/">Cloudflare 报错速查</a> ·
+        <a href="https://chatgpt-payment-session-debugger.netlify.app/">Netlify Session 校验</a> ·
+        <a href="https://ayai.codeberg.page/">Codeberg 套餐矩阵</a> ·
+        <a href="https://ai-security-checklist.neocities.org/">Neocities 安全清单</a> ·
+        <a href="https://ayai-dev-antigravity-grok-quickref.static.hf.space/">Hugging Face 速查</a> ·
+        <a href="https://ai-cli-troubleshooting-docs.readthedocs.io/zh-cn/latest/">Read the Docs</a> ·
+        <a href="https://yunrongy424-oss.github.io/chatgpt-plus-china-guide/">GitHub Pages</a> ·
+        <a href="https://aiytw.com/">aiytw.com</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    function copyCmd(btn) {
+      const pre = btn.closest('.cmd-item').querySelector('pre');
+      navigator.clipboard.writeText(pre.textContent.trim()).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => btn.textContent = old, 1400);
+      });
+    }
+  </script>
+</body>
+</html>
