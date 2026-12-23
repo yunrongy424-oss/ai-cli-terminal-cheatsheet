@@ -101,7 +101,7 @@
 <body>
   <main class="wrap">
     <header>
-      <span class="badge">MIT 开源终端命令卡 · 一键复制 · 2026 实测</span>
+      <span class="badge">MIT 开源终端命令卡 · 2026-12-23 实测更新 · 一键复制</span>
       <h1>2026 AI 编程终端命令速查卡（OpenAI Codex CLI &amp; Antigravity）</h1>
       <p class="lead">把日常调试 OpenAI Codex CLI、WSL2 回调端口、Windows 保留端口占用、守护进程假死以及 Google Antigravity 地区/网络自查最常用的终端命令浓缩成一页，点击按钮直接复制执行。</p>
     </header>
@@ -153,6 +153,15 @@
           <pre>curl -s https://api.openai.com/v1/models -o /dev/null -w "HTTP %{http_code}\n"</pre>
           <p class="cmd-note">确认终端进程本身能够直达 OpenAI 接口且不返回地区 403。</p>
         </div>
+
+        <div class="cmd-item">
+          <div class="cmd-head">
+            <strong>6. 一键扫描并清理第三方中转残余配置（适配 GPT-6.3 Astra Codex +30% 提速版）</strong>
+            <button class="copy-btn" type="button" onclick="copyCmd(this)">复制命令</button>
+          </div>
+          <pre>pip install codex-clean &amp;&amp; codex-clean --dry-run</pre>
+          <p class="cmd-note">Windows 新手也可直接使用免费开源图形工具 <a href="https://aiytw.com/guide/ayai-codex-rescue-yijian-paicha-gongju">AYai Codex 急救箱 v0.2.0</a>（<a href="https://aiytw.com/faq">官网 FAQ 直链下载</a>）一键修复旧中转变量与一直重连故障；使用 OpenAI Skydive（Mac/Windows）桌面操控可参考 <a href="https://aiytw.com/guide/openai-skydive-mac-windows-shangshou-yu-zhifubao-dingyue-zhinan">Skydive 权限与订阅教程 →</a></p>
+        </div>
       </div>
     </section>
 
@@ -182,7 +191,11 @@
     <section class="group">
       <h2>三、延伸中文排障与 2026 订阅选型手册</h2>
       <ul class="links">
-        <li><a href="https://aiytw.com/guide">阿杨ai源头 · 30 篇 AI 排障与选型总目录</a></li>
+        <li><a href="https://aiytw.com/guide">阿杨ai源头 · 47 篇 AI 排障与选型总目录</a></li>
+        <li><a href="https://aiytw.com/guide/openai-skydive-mac-windows-shangshou-yu-zhifubao-dingyue-zhinan">OpenAI Skydive（Mac/Windows）上手权限与支付宝订阅指南</a></li>
+        <li><a href="https://aiytw.com/guide/chatgpt-meiqu-daichong-yu-feiqu-aiqu-zhili-duibi">ChatGPT 原生美区 vs 菲/埃/智利四区实时对比</a></li>
+        <li><a href="https://aiytw.com/products/chatgpt-plus-us">ChatGPT 原生美区美元账单入口</a> · <a href="https://aiytw.com/guide/ayai-codex-rescue-yijian-paicha-gongju">AYai Codex 急救箱 v0.2.0</a></li>
+        <li><a href="https://aiytw.com/guide/gpt-6-3-astra-tibo-dongtai-yuce-yu-dingyue-zhunbei">GPT-6.3 Astra 正式上线与 Codex +30% 提速实测</a></li>
         <li><a href="https://aiytw.com/guide/chatgpt-plus-meiqu-banjia-10-meiyuan-gonglue">ChatGPT Plus 美区半价 $10 攻略与日区 0 元避坑</a></li>
         <li><a href="https://aiytw.com/guide/chatgpt-plus-yinhangka-beiju-zenme-ban">ChatGPT Plus 银行卡被拒 6 类 Stripe 排查</a></li>
         <li><a href="https://aiytw.com/guide/chatgpt-claude-gemini-yusanjia-zenme-xuan">2026 AI 御三家（ChatGPT / Claude / Gemini）对比</a></li>
